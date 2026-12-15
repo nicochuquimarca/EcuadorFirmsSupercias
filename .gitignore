@@ -1,0 +1,70 @@
+# =====================================================================
+# .gitignore — EcuadorFirmsSupercias
+# Regla de oro (DATA_MANAGEMENT_PLAN.md §0.5): en git solo va CÓDIGO y
+# DOCUMENTACIÓN. La data vive en Dropbox, nunca en el repositorio.
+# =====================================================================
+
+# --- 1. Carpetas de datos (se ignora TODO su contenido) ---------------
+# Se usa "carpeta/*" + "!carpeta/.gitkeep" para que la carpeta vacía
+# exista en el repo (y la estructura quede documentada) sin su contenido.
+raw/*
+!raw/.gitkeep
+clean/*
+!clean/.gitkeep
+extracts/*
+!extracts/.gitkeep
+data/*
+!data/.gitkeep
+temp/
+tmp/
+
+# --- 2. Red de seguridad: formatos pesados, estén donde estén ---------
+# Por si alguien deja un archivo de datos fuera de las carpetas de arriba.
+*.zip
+*.7z
+*.rar
+*.gz
+*.tar
+*.dta
+*.sav
+*.parquet
+*.feather
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.rds
+*.RData
+*.pkl
+*.h5
+
+# Los .txt de Supercias (balances_*, catalogo_*) son datos, no docs.
+balances_*.txt
+catalogo_*.txt
+
+# --- 3. Stata: logs y temporales ---------------------------------------
+*.log
+*.smcl
+*.stswp
+*.tmp
+
+# --- 4. Python / R / editores -------------------------------------------
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.Rhistory
+.Rproj.user/
+.vscode/
+.idea/
+
+# --- 5. Sistema operativo y Dropbox ------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.dropbox
+.dropbox.attr
+*conflicted copy*
+
+# --- 6. Configuración local de Claude Code ------------------------------
+.claude/settings.local.json
